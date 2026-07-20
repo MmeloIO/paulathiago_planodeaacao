@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Ação — Orçamento & Metas | Thiago & Paula | Grão | Grupo Primo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1E2761;
+    --navy-deep: #12173E;
+    --gold: #C9A84C;
+    --gold-soft: rgba(201,168,76,0.12);
+    --bg: #0A0C1A;
+    --panel: #10132A;
+    --line: #23285A;
+    --text: #E7E5DC;
+    --muted: #8A8CA8;
+    --muted-dim: #5C5E80;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-weight: 400; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgba(201,168,76,0.25); }
+
+  #lock { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .lock-card { background: var(--panel); border: 0.5px solid var(--line); border-radius: 14px; padding: 42px 32px; max-width: 360px; width: 100%; text-align: center; }
+  .lock-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text); margin-bottom: 6px; }
+  .lock-sub { font-size: 13px; color: var(--muted); margin-bottom: 26px; }
+  .lock-card input { width: 100%; background: var(--bg); border: 0.5px solid var(--line); border-radius: 8px; padding: 12px 14px; color: var(--text); font-family: 'DM Mono', monospace; font-size: 14px; margin-bottom: 14px; outline: none; }
+  .lock-card input:focus { border-color: var(--gold); }
+  .lock-btn { width: 100%; background: var(--gold-soft); border: 0.5px solid var(--gold); color: var(--gold); padding: 12px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; letter-spacing: 0.02em; }
+  .lock-btn:hover { background: rgba(201,168,76,0.2); }
+  .lock-error { color: #E08A8A; font-size: 12px; margin-top: 10px; display: none; }
+
+  #content { display: none; max-width: 740px; margin: 0 auto; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  .cover { background: linear-gradient(160deg, var(--navy-deep) 0%, var(--bg) 65%); border-bottom: 1px solid var(--line); padding: 60px 44px 48px; position: relative; overflow: hidden; animation: fadeUp .65s ease both; }
+  .cover::before { content: ''; position: absolute; top: -100px; right: -100px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(201,168,76,0.10) 0%, transparent 70%); }
+  .brand-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); border: 0.5px solid var(--gold); padding: 6px 14px; border-radius: 20px; background: var(--gold-soft); margin-bottom: 30px; position: relative; z-index: 1; }
+  .brand-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .cover-name { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 600; color: #FFFFFF; margin: 0 0 8px; line-height: 1.15; position: relative; z-index: 1; }
+  .cover-period { font-size: 13px; color: var(--muted); margin-bottom: 26px; position: relative; z-index: 1; letter-spacing: 0.02em; }
+  .cover-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: var(--gold); line-height: 1.6; border-left: 2px solid var(--gold); padding-left: 22px; position: relative; z-index: 1; max-width: 520px; }
+
+  .section { padding: 40px 44px; border-bottom: 1px solid #161A3C; animation: fadeUp .55s ease both; }
+  .section-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .section-label::after { content: ''; flex: 1; height: 0.5px; background: var(--line); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 24px; color: #FFFFFF; margin: 0 0 10px; font-weight: 600; }
+  .section-subtitle { font-size: 14px; color: var(--muted); margin: 0 0 28px; line-height: 1.65; max-width: 560px; }
+
+  .snap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .snap-card { border-radius: 10px; padding: 18px; background: var(--panel); border: 0.5px solid var(--line); border-top: 2px solid var(--gold); }
+  .snap-val { font-size: 23px; font-weight: 500; color: var(--gold); font-family: 'DM Mono', monospace; }
+  .snap-lbl { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  .alert-box { border-radius: 10px; padding: 20px 22px; display: flex; gap: 14px; margin-bottom: 20px; background: var(--panel); border: 0.5px solid var(--line); border-left: 3px solid var(--gold); }
+  .alert-title { font-size: 13.5px; font-weight: 600; margin: 0 0 6px; color: var(--gold); }
+  .alert-text { font-size: 13.5px; line-height: 1.65; margin: 0; color: var(--muted); }
+
+  .budget-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
+  .budget-table th { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold); font-weight: 600; padding: 10px 12px; border-bottom: 0.5px solid var(--line); }
+  .budget-table td { padding: 12px; border-bottom: 0.5px solid #161A3C; color: var(--text); }
+  .budget-table td.num { font-family: 'DM Mono', monospace; text-align: right; color: #FFFFFF; }
+  .budget-table tr:last-child td { border-bottom: none; }
+  .budget-table .row-total td { color: var(--gold); font-weight: 600; border-top: 0.5px solid var(--line); }
+
+  .rule-badge { display: inline-flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .rule-chip { font-size: 11px; padding: 6px 12px; border-radius: 6px; font-weight: 500; border: 0.5px solid var(--line); }
+  .rule-chip.fix { background: rgba(201,168,76,0.1); color: var(--gold); }
+  .rule-chip.var { background: rgba(30,39,97,0.5); color: #A9B1E8; }
+  .rule-chip.inv { background: rgba(201,168,76,0.18); color: var(--gold); }
+
+  .premises { background: var(--panel); border: 0.5px dashed var(--line); border-radius: 10px; padding: 18px 20px; margin-top: 20px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .premises b { color: var(--text); }
+
+  .indiv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .indiv-card { background: var(--panel); border: 0.5px solid var(--line); border-radius: 12px; padding: 22px; }
+  .indiv-card .indiv-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .indiv-card .indiv-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 16px; color: var(--bg); font-weight: 600; background: var(--gold); }
+  .indiv-card .indiv-name { font-size: 15px; color: #FFFFFF; font-weight: 600; }
+  .indiv-card .indiv-tagline { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .indiv-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 0.5px solid #161A3C; }
+  .indiv-row:last-of-type { border-bottom: none; }
+  .indiv-row .indiv-label { font-size: 12px; color: var(--muted); }
+  .indiv-row .indiv-value { font-size: 13.5px; color: var(--text); font-family: 'DM Mono', monospace; font-weight: 500; text-align: right; }
+  .indiv-note { font-size: 11.5px; color: var(--muted); margin-top: 16px; line-height: 1.6; background: rgba(201,168,76,0.06); border-radius: 8px; padding: 12px 14px; }
+
+  .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 4px; }
+  .metric-card { background: var(--panel); border: 0.5px solid var(--line); border-radius: 10px; padding: 18px; }
+  .metric-label { font-size: 11px; color: var(--gold); font-weight: 600; letter-spacing: 0.03em; margin: 0 0 8px; }
+  .metric-value { font-size: 21px; font-weight: 500; color: #FFFFFF; margin: 0 0 4px; line-height: 1; font-family: 'DM Mono', monospace; }
+  .metric-delta { font-size: 11.5px; margin: 0; color: var(--muted); }
+  .metric-delta.warn { color: #D9B26A; }
+  .metric-delta.pos { color: #9FD3A0; }
+
+  .chart-wrap { background: var(--panel); border: 0.5px solid var(--line); border-radius: 12px; padding: 22px; margin-top: 20px; height: 260px; }
+
+  .action-item { display: flex; gap: 16px; padding: 18px 0; border-bottom: 0.5px solid #161A3C; }
+  .action-item:last-child { border-bottom: none; }
+  .action-num { width: 28px; height: 28px; border-radius: 50%; background: var(--gold-soft); border: 0.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--gold); flex-shrink: 0; }
+  .action-what { font-size: 13.5px; font-weight: 600; color: var(--text); margin: 0 0 4px; }
+  .action-why { font-size: 12.5px; color: var(--muted); margin: 0 0 6px; line-height: 1.55; }
+  .action-when { font-size: 10.5px; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+
+  .next-meeting { background: var(--gold-soft); border: 0.5px solid var(--gold); border-radius: 10px; padding: 20px 22px; margin-top: 24px; display: flex; align-items: center; gap: 16px; }
+  .next-meeting .icon { font-size: 22px; }
+  .next-meeting b { color: var(--gold); font-size: 14px; }
+  .next-meeting p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+  .task-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .task-col { background: var(--panel); border: 0.5px solid var(--line); border-radius: 12px; padding: 22px; }
+  .task-col-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .task-col-icon { font-size: 15px; }
+  .task-col h4 { font-size: 13px; color: var(--gold); font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+  .task-item { padding: 14px 0; border-bottom: 0.5px solid #161A3C; }
+  .task-item:last-child { border-bottom: none; }
+  .task-what { font-size: 13.5px; font-weight: 600; color: var(--text); margin: 0 0 4px; }
+  .task-why { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0 0 6px; }
+  .task-when { font-size: 10.5px; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+
+  .closing { background: var(--navy-deep); padding: 50px 44px; text-align: center; border-top: 1px solid var(--line); }
+  .closing-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; color: var(--text); line-height: 1.65; max-width: 480px; margin: 0 auto 26px; }
+  .closing-quote span { color: var(--gold); }
+  .closing-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--gold); border: 0.5px solid var(--gold); padding: 12px 24px; border-radius: 22px; background: var(--gold-soft); cursor: pointer; text-decoration: none; }
+  .closing-cta:hover { background: rgba(201,168,76,0.22); }
+  .closing-sign { margin-top: 32px; font-size: 11.5px; color: var(--muted-dim); letter-spacing: 0.03em; }
+
+  @media (max-width: 600px) {
+    .cover, .section, .closing { padding-left: 24px; padding-right: 24px; }
+    .snap-grid, .metric-grid, .indiv-grid, .task-grid { grid-template-columns: 1fr; }
+    .cover-name { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="lock-card">
+    <div class="lock-title">Plano de Ação</div>
+    <div class="lock-sub">Thiago &amp; Paula · Grão | Grupo Primo</div>
+    <input type="password" id="pw" placeholder="Senha de acesso" onkeydown="if(event.key==='Enter')unlock()">
+    <button class="lock-btn" onclick="unlock()">Acessar plano</button>
+    <div class="lock-error" id="pwerr">Senha incorreta. Tente novamente.</div>
+  </div>
+</div>
+
+<div id="content">
+
+  <div class="cover">
+    <div class="brand-tag"><span class="brand-dot"></span>GRÃO · GRUPO PRIMO</div>
+    <div class="cover-name">Thiago &amp; Paula</div>
+    <div class="cover-period">Plano de Ação Inicial · Orçamento &amp; Metas de Investimento · Julho 2026</div>
+    <p class="cover-quote">Antes de decidir onde investir, vamos entender exatamente para onde o dinheiro de vocês está indo hoje. É o primeiro passo — e o mais importante.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Onde estamos hoje</div>
+    <h2 class="section-title">O ponto de partida</h2>
+    <p class="section-subtitle">Vocês chegam com renda alta e disciplina de investir. O que falta agora é clareza sobre o orçamento — a base de tudo que vem depois.</p>
+
+    <div class="snap-grid">
+      <div class="snap-card"><div class="snap-val">R$ 47k</div><div class="snap-lbl">Renda conjunta média/mês</div></div>
+      <div class="snap-card"><div class="snap-val">60 anos</div><div class="snap-lbl">Meta de independência (18 anos de jornada)</div></div>
+      <div class="snap-card"><div class="snap-val">R$ 11 mi</div><div class="snap-lbl">Patrimônio-alvo para viver de R$ 50k/mês</div></div>
+    </div>
+
+    <div class="alert-box" style="margin-top:22px">
+      <div>
+        <p class="alert-title">Por que orçamento primeiro?</p>
+        <p class="alert-text">Toda meta de investimento — quanto investir, com que constância — depende de sabermos com precisão o que sobra todo mês. Por isso julho vira o nosso "mês zero": validar entradas e saídas, individual e em conjunto, antes de travar qualquer número de investimento.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Orçamento do casal</div>
+    <h2 class="section-title">Para onde está indo o dinheiro de vocês</h2>
+    <p class="section-subtitle">Dados parciais de julho (até 14/07) — ainda em fechamento, mas já mostram o caminho.</p>
+
+    <table class="budget-table">
+      <tr><th>Categoria</th><th style="text-align:right">Paula (até 14/07)</th><th style="text-align:right">Casal — referência</th></tr>
+      <tr><td>Entradas</td><td class="num">R$ 7.825</td><td class="num">R$ 47.000/mês (média)</td></tr>
+      <tr><td>Despesas obrigatórias</td><td class="num">R$ 2.000</td><td class="num">a validar em conjunto</td></tr>
+      <tr><td>Despesas não obrigatórias</td><td class="num">R$ 465 (parcial)</td><td class="num">a validar em conjunto</td></tr>
+      <tr><td>Saídas totais</td><td class="num">R$ 2.597</td><td class="num">a validar em conjunto</td></tr>
+      <tr class="row-total"><td>Meta de aporte mensal (referência)</td><td class="num">R$ 500 a R$ 1.200</td><td class="num">R$ 20.000</td></tr>
+    </table>
+
+    <div class="rule-badge">
+      <span class="rule-chip fix">50% obrigatório</span>
+      <span class="rule-chip var">30% variável/lazer</span>
+      <span class="rule-chip inv">20% investimento</span>
+    </div>
+
+    <div class="alert-box" style="margin-top:22px">
+      <div>
+        <p class="alert-title">A regra de organização por conta</p>
+        <p class="alert-text">Para a clareza não se perder na conta conjunta: tudo que é responsabilidade da Paula sai pela conta dela (Itaú), tudo que é do Thiago sai pela conta dele, e só o que é despesa do casal (ex: aluguel, faxineira) passa pela conta conjunta. Isso é o que permite ver os três números lado a lado, como na tabela acima — e é a base para cada um chegar à sua própria meta de investimento.</p>
+      </div>
+    </div>
+
+    <div class="premises">
+      <b>Rotina combinada:</b> classificação dos lançamentos 1x por semana (~15 min, aos domingos). Não precisa ser perfeito todo mês — o que importa é a tendência ao longo do tempo, não bater 100%.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Visão individual</div>
+    <h2 class="section-title">Cada um com sua própria clareza</h2>
+    <p class="section-subtitle">Como as contas de vocês são separadas, a meta de investimento também nasce separada — principalmente pensando na Paula, que está no início dessa jornada.</p>
+
+    <div class="indiv-grid">
+      <div class="indiv-card">
+        <div class="indiv-head">
+          <div class="indiv-avatar">T</div>
+          <div>
+            <div class="indiv-name">Thiago</div>
+            <div class="indiv-tagline">Já sabe seu número</div>
+          </div>
+        </div>
+        <div class="indiv-row"><span class="indiv-label">Renda média/mês</span><span class="indiv-value">R$ 35.000</span></div>
+        <div class="indiv-row"><span class="indiv-label">Capacidade de aporte</span><span class="indiv-value">~R$ 15.000</span></div>
+        <div class="indiv-note">Já tem clareza da própria capacidade de investir — o passo dele é manter a constância enquanto a Paula constrói a sua meta.</div>
+      </div>
+
+      <div class="indiv-card">
+        <div class="indiv-head">
+          <div class="indiv-avatar">P</div>
+          <div>
+            <div class="indiv-name">Paula</div>
+            <div class="indiv-tagline">Construindo sua clareza</div>
+          </div>
+        </div>
+        <div class="indiv-row"><span class="indiv-label">Renda média/mês</span><span class="indiv-value">R$ 12.000</span></div>
+        <div class="indiv-row"><span class="indiv-label">Entradas em julho (até 14/07)</span><span class="indiv-value">R$ 7.825</span></div>
+        <div class="indiv-row"><span class="indiv-label">Saídas em julho (até 14/07)</span><span class="indiv-value">R$ 2.597</span></div>
+        <div class="indiv-row"><span class="indiv-label">Perfil de investidor</span><span class="indiv-value">Conservador</span></div>
+        <div class="indiv-row"><span class="indiv-label">Investimentos ativos hoje</span><span class="indiv-value">Nenhum — só reserva em CDB</span></div>
+        <div class="indiv-note">Meta de investimento ainda em construção — veja o passo a passo abaixo. Um dos objetivos que ela trouxe no formulário: aumentar a carga horária no consultório particular sem prejudicar as metas financeiras — vale conectar isso à decisão do plantão local.</div>
+      </div>
+    </div>
+
+    <div class="alert-box" style="margin-top:22px">
+      <div>
+        <p class="alert-title">Como vamos achar a meta ideal da Paula</p>
+        <p class="alert-text">
+          O formulário que a Paula preencheu confirma por escrito o que já víamos em conversa: perfil conservador, nenhuma clareza ainda sobre para onde vai o dinheiro, e nenhum investimento ativo além da reserva em CDB. Isso não é um problema — é só o ponto de partida real. O caminho:<br><br>
+          1. Fechar julho inteiro (não só até dia 14) para saber a renda real e o gasto real dela, separado do Thiago.<br>
+          2. Aplicar a régua teórica de referência: 50% obrigatório, 30% variável, 20% investimento — e comparar com o que realmente sobra.<br>
+          3. Começar com um piso simples e sem pressão: entre <b style="color:#FFFFFF">R$ 500</b> (sugestão inicial, "sem se cobrar") e <b style="color:#FFFFFF">R$ 1.200</b> (10% da renda) — não é a meta final, é o ponto de partida para testar o que é sustentável.<br>
+          4. Ajustar mês a mês: se sobrar mais, sobe a meta; se apertar, ajusta para baixo sem culpa. O objetivo é constância, não perfeição.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Metas de investimento</div>
+    <h2 class="section-title">Os números de referência</h2>
+    <p class="section-subtitle">Estes valores são um ponto de partida teórico — serão ajustados assim que julho fechar com dados reais.</p>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <p class="metric-label">META DE APORTE MENSAL COMBINADA</p>
+        <p class="metric-value">R$ 20.000</p>
+        <p class="metric-delta warn">A validar após fechamento de julho</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">CAPACIDADE ESTIMADA — THIAGO</p>
+        <p class="metric-value">~R$ 15.000</p>
+        <p class="metric-delta pos">Confirmado em reunião</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">PISO INICIAL — PAULA</p>
+        <p class="metric-value">R$ 500 – R$ 1.200</p>
+        <p class="metric-delta warn">Ponto de partida, não meta final</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">HORIZONTE ATÉ A INDEPENDÊNCIA</p>
+        <p class="metric-value">18 anos</p>
+        <p class="metric-delta pos">Thiago 42 → 60 anos</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Projeção futura</div>
+    <h2 class="section-title">O caminho até a independência</h2>
+    <p class="section-subtitle">Com juros reais de 4% a.a. na acumulação, chegar a um patrimônio de <b style="color:#FFFFFF">R$ 11 milhões</b> — necessário para sustentar R$ 50 mil/mês — exigiria, partindo do zero, um aporte de R$ 35 mil/mês ao longo de 18 anos.</p>
+
+    <div class="chart-wrap"><canvas id="chartProjecao"></canvas></div>
+
+    <div class="premises">
+      <b>Leitura do gráfico:</b> a linha dourada mostra o que R$ 20.000/mês (meta atual combinada) constroem em 18 anos partindo do zero — cerca de R$ 6,3 milhões. A diferença até os R$ 11 milhões precisa vir da carteira que vocês já construíram até hoje (ainda em validação) e/ou de aumento gradual do aporte conforme a meta da Paula amadurecer. Simulação com premissas fixas, não uma promessa.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Próximos passos</div>
+    <h2 class="section-title">O que acontece agora, e de quem é cada parte</h2>
+    <p class="section-subtitle">O formulário da Paula já está concluído ✅ — os passos que restam estão divididos abaixo.</p>
+
+    <div class="task-grid">
+      <div class="task-col">
+        <div class="task-col-head"><span class="task-col-icon">👥</span><h4>Tarefa do casal</h4></div>
+        <div class="task-item">
+          <p class="task-what">Classificar os lançamentos de julho</p>
+          <p class="task-why">15 min/semana, separando por conta: Paula → Itaú, Thiago → conta própria, casal → conta conjunta</p>
+          <p class="task-when">Contínuo até 02/08</p>
+        </div>
+      </div>
+
+      <div class="task-col">
+        <div class="task-col-head"><span class="task-col-icon">🧭</span><h4>Minha tarefa (Matheus)</h4></div>
+        <div class="task-item">
+          <p class="task-what">Fechar o orçamento completo de julho</p>
+          <p class="task-why">Com o mês fechado, travamos a meta de aporte real de cada um — inclusive o número definitivo da Paula</p>
+          <p class="task-when">Até 02/08</p>
+        </div>
+        <div class="task-item">
+          <p class="task-what">Consolidar a meta individual da Paula com base no formulário + orçamento</p>
+          <p class="task-why">Cruzar as respostas do formulário com os dados reais de julho para chegar num número concreto</p>
+          <p class="task-when">Após fechamento de julho</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="next-meeting">
+      <div class="icon">📅</div>
+      <div>
+        <b>Próxima reunião — 05/08, 19h30</b>
+        <p>Fechamento do orçamento de julho e definição das metas de investimento de cada um</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="closing">
+    <p class="closing-quote">O orçamento não é sobre controlar cada centavo — é sobre dar a cada um de vocês <span>clareza</span> para investir no seu próprio ritmo, com segurança.</p>
+    <a class="closing-cta" href="https://wa.me/?text=Oi%20Matheus%2C%20vi%20o%20plano%20de%20a%C3%A7%C3%A3o%20e%20quero%20conversar%20sobre%20os%20pr%C3%B3ximos%20passos" target="_blank">Falar com Matheus →</a>
+    <div class="closing-sign">Matheus Melo · Grão | Grupo Primo</div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+  const CORRECT_PW = "thiago2026";
+
+  function unlock() {
+    const val = document.getElementById('pw').value.trim().toLowerCase();
+    if (val === CORRECT_PW) {
+      document.getElementById('lock').style.display = 'none';
+      document.getElementById('content').style.display = 'block';
+      renderChart();
+    } else {
+      document.getElementById('pwerr').style.display = 'block';
+    }
+  }
+
+  function renderChart() {
+    const ctx = document.getElementById('chartProjecao');
+    const monthlyRate = Math.pow(1.04, 1/12) - 1;
+    const years = Array.from({length: 19}, (_, i) => i);
+    function fvSeries(pmt) {
+      return years.map(y => {
+        const n = y * 12;
+        return n === 0 ? 0 : pmt * ((Math.pow(1 + monthlyRate, n) - 1) / monthlyRate);
+      });
+    }
+    const target = 11000000;
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: years.map(y => (42 + y)),
+        datasets: [
+          {
+            label: 'Aporte R$ 15.000/mês (só Thiago)',
+            data: fvSeries(15000),
+            borderColor: '#A9B1E8',
+            backgroundColor: 'rgba(169,177,232,0.06)',
+            borderWidth: 2, pointRadius: 0, fill: true, tension: 0.3
+          },
+          {
+            label: 'Aporte R$ 20.000/mês (casal)',
+            data: fvSeries(20000),
+            borderColor: '#C9A84C',
+            backgroundColor: 'rgba(201,168,76,0.12)',
+            borderWidth: 2, pointRadius: 0, fill: true, tension: 0.3
+          },
+          {
+            label: 'Meta (R$ 11 mi)',
+            data: years.map(() => target),
+            borderColor: '#8A8CA8',
+            borderWidth: 1.5, borderDash: [5,5], pointRadius: 0, fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#10132A', borderColor: '#23285A', borderWidth: 1,
+            titleColor: '#C9A84C', bodyColor: '#E7E5DC',
+            callbacks: {
+              label: (c) => c.dataset.label + ': R$ ' + Math.round(c.raw).toLocaleString('pt-BR')
+            }
+          }
+        },
+        scales: {
+          x: { grid: { color: 'rgba(35,40,90,0.5)' }, ticks: { color: '#5C5E80', font: { size: 10 } } },
+          y: { grid: { color: 'rgba(35,40,90,0.5)' }, ticks: { color: '#5C5E80', font: { size: 10 },
+               callback: (v) => 'R$ ' + (v/1000000).toFixed(0) + 'M' } }
+        }
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
